@@ -1,0 +1,67 @@
+@use './variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  // 모바일 웹뷰의 탭 하이라이트 제거 (body에만 걸면 하위 요소에 적용되지 않음)
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  // 브라우저/웹뷰의 자동 텍스트 확대 방지 (안드로이드는 네이티브에서 textZoom도 고정)
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family:
+    'Pretendard',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Apple SD Gothic Neo',
+    'Noto Sans KR',
+    sans-serif;
+  font-size: $font-size-md;
+  color: $color-text;
+  background-color: $color-background;
+  -webkit-font-smoothing: antialiased;
+  // 모바일 웹뷰에서 탭 하이라이트 제거
+  -webkit-tap-highlight-color: transparent;
+
+  // 노치/홈바 등 안전 영역 대응
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+// 터치·클릭 시 파란 포커스 링 제거 — 버튼은 키보드 탐색(Tab)일 때만 표시
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+// 텍스트 입력칸은 터치로 포커스해도 :focus-visible로 취급되므로 링을 아예 끔
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}

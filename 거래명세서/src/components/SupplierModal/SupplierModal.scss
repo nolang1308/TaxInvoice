@@ -1,0 +1,80 @@
+@use '../../styles/variables' as *;
+
+.supplier-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background-color: rgba(0, 0, 0, 0.4);
+
+  &__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    width: 100%;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: $spacing-lg $spacing-md;
+    padding-bottom: calc($spacing-lg + env(safe-area-inset-bottom));
+    background-color: $color-surface;
+    border-radius: $radius-md $radius-md 0 0;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__input {
+    padding: 14px $spacing-md;
+    font: inherit;
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+
+    &:focus {
+      border-color: $color-text-muted;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+  }
+
+  &__cancel,
+  &__save {
+    flex: 1;
+    padding: 16px 0;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    border-radius: $radius-md;
+  }
+
+  &__cancel {
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+  }
+
+  &__save {
+    color: #ffffff;
+    background-color: $color-primary;
+  }
+}

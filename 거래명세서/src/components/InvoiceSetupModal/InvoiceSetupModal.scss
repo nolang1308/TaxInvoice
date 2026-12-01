@@ -1,0 +1,104 @@
+@use '../../styles/variables' as *;
+
+.invoice-setup {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  background-color: rgba(0, 0, 0, 0.4);
+
+  &__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    width: 100%;
+    padding: $spacing-lg $spacing-md;
+    padding-bottom: calc($spacing-lg + env(safe-area-inset-bottom));
+    background-color: $color-surface;
+    border-radius: $radius-md $radius-md 0 0;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: 700;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+
+  &__placeholder {
+    color: $color-text-muted;
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__range {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    .invoice-setup__input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+    }
+  }
+
+  &__tilde {
+    flex-shrink: 0;
+    color: $color-text-muted;
+  }
+
+  &__input {
+    height: 50px;
+    padding: 0 $spacing-md;
+    font-size: $font-size-md;
+    font-family: inherit;
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+
+    &:focus {
+      border-color: $color-text-muted;
+    }
+
+    // 피커를 여는 버튼도 입력칸과 같은 모양
+    &--picker {
+      text-align: center;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+    margin-top: $spacing-sm;
+  }
+
+  &__cancel,
+  &__save {
+    flex: 1;
+    padding: 16px 0;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    border-radius: $radius-md;
+  }
+
+  &__cancel {
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+  }
+
+  &__save {
+    color: #ffffff;
+    background-color: $color-primary;
+  }
+}

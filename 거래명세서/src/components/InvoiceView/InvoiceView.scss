@@ -1,0 +1,274 @@
+@use '../../styles/variables' as *;
+
+.invoice-view {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background-color: #d1d5db;
+
+  &__toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-sm $spacing-md;
+    background-color: $color-surface;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__toolbar-group {
+    display: flex;
+    gap: $spacing-sm;
+  }
+
+  &__toolbar-button {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-md;
+    font-weight: 600;
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+
+    &--primary {
+      color: #ffffff;
+      background-color: $color-primary;
+      border-color: $color-primary;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+
+  &__toast {
+    position: absolute;
+    left: 50%;
+    bottom: calc($spacing-xl + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: rgba(17, 24, 39, 0.85);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  &__scroll {
+    flex: 1;
+    overflow: auto;
+    padding: $spacing-md;
+    touch-action: pan-x pan-y; // 한 손가락 스크롤 유지, 핀치는 직접 처리
+  }
+
+  &__zoom {
+    position: absolute;
+    right: $spacing-md;
+    bottom: calc($spacing-lg + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: flex-end; // 인쇄 버튼을 − 버튼과 같은 줄에
+    gap: $spacing-sm;
+  }
+
+  &__zoom-stack {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+
+  &__zoom-button {
+    width: 52px;
+    height: 52px;
+    font-size: $font-size-xl;
+    line-height: 1;
+    color: $color-text;
+    background-color: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    &--fit {
+      font-size: $font-size-sm;
+      font-weight: 700;
+      color: $color-primary;
+    }
+  }
+
+  // ===== 종이 양식 =====
+  &__paper {
+    width: 460px; // PAPER_WIDTH와 동일 — 좁은 화면에서는 zoom으로 축소됨
+    margin: 0 auto;
+    padding: 18px 16px;
+    background-color: #ffffff;
+    color: #111111;
+    border: 1px solid #111111;
+    font-size: 11px;
+    line-height: 1.4;
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      table-layout: fixed; // 내용이 길어도 종이 밖으로 넘치지 않게
+
+      th,
+      td {
+        border: 1px solid #111111;
+        padding: 3px 6px;
+        font-weight: 500;
+        text-align: center;
+        vertical-align: middle;
+        overflow-wrap: break-word;
+      }
+
+      th {
+        font-weight: 700;
+        background-color: #f3f4f6;
+      }
+    }
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  &__written-date {
+    font-size: 11px;
+    text-align: right;
+    margin-bottom: 6px;
+  }
+
+  &__to {
+    font-size: 13px;
+    margin-bottom: 8px;
+
+    span {
+      display: inline-block;
+      min-width: 170px;
+      padding: 2px 8px;
+      border-bottom: 1px solid #111111;
+      text-align: center;
+      font-weight: 700;
+    }
+  }
+
+  &__supplier {
+    margin-bottom: 10px;
+    font-size: 10.5px;
+
+    td {
+      text-align: left;
+    }
+  }
+
+  &__supplier-side {
+    line-height: 1.7;
+    letter-spacing: 1px;
+  }
+
+  &__reg-number {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+  }
+
+  &__owner {
+    position: relative;
+    padding-right: 30px !important;
+  }
+
+  // 도장 — 이름 옆에 실제로 찍힌 것처럼 겹쳐 표시
+  &__seal {
+    position: absolute;
+    top: 50%;
+    right: 2px;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    mix-blend-mode: multiply; // 글자·괘선 위에 겹쳐도 인주 느낌 유지
+  }
+
+  &__total {
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+    border: 1px solid #111111;
+    border-bottom: none;
+    font-size: 12px;
+
+    &-label {
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: 16px;
+    }
+
+    &-korean {
+      flex: 1;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    &-number {
+      font-weight: 700;
+      margin-left: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__table {
+    tbody tr {
+      height: 24px;
+    }
+
+    tfoot th[colspan] {
+      text-align: right;
+      padding-right: 10px;
+    }
+  }
+
+  &__cell-date {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__cell-item {
+    text-align: left !important;
+    padding-left: 10px !important;
+  }
+
+  &__cell-amount {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+}
+
+// 인쇄 시 명세서만 출력
+@media print {
+  .app > *:not(.invoice-view) {
+    display: none !important;
+  }
+
+  .invoice-view {
+    position: static;
+    background-color: #ffffff;
+
+    &__toolbar,
+    &__zoom {
+      display: none;
+    }
+
+    &__scroll {
+      overflow: visible;
+      padding: 0;
+    }
+
+    &__paper {
+      zoom: 1 !important; // 화면용 축소 배율은 인쇄에 적용하지 않음
+      width: auto;
+    }
+  }
+}

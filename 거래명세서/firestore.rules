@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 개인용 단일 사용자 앱: 로그인 없이 읽기/쓰기 허용
+    // 외부에 공개할 계획이 생기면 인증 기반 규칙으로 바꿀 것
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,0 +1,42 @@
+@use './styles/variables' as *;
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden; // 페이지 전체는 스크롤되지 않음
+  background-color: $color-background;
+
+  // 스크롤 방향에 따라 접히는 필터·검색 영역
+  &__filters {
+    flex-shrink: 0;
+    max-height: 360px; // 내용 실제 높이보다 넉넉하게
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+
+    &--hidden {
+      max-height: 0;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    overflow-y: auto; // 거래 기록 영역만 스크롤
+    overscroll-behavior: contain;
+    padding-bottom: 112px; // FAB에 가려지지 않도록 여백 확보
+  }
+
+  &__add-button {
+    position: fixed;
+    right: $spacing-md;
+    bottom: calc($spacing-lg + env(safe-area-inset-bottom));
+    width: 52px;
+    height: 52px;
+    font-size: 26px;
+    line-height: 1;
+    color: #ffffff;
+    background-color: $color-primary;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  }
+}

@@ -1,0 +1,205 @@
+@use '../../styles/variables' as *;
+
+.transaction-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  background-color: rgba(0, 0, 0, 0.4);
+
+  &__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    width: 100%;
+    min-height: 72vh;
+    min-height: 72dvh;
+    max-height: 94vh;
+    max-height: 94dvh;
+    padding: $spacing-lg $spacing-md;
+    padding-bottom: calc($spacing-lg + env(safe-area-inset-bottom));
+    background-color: $color-surface;
+    border-radius: $radius-md $radius-md 0 0;
+  }
+
+  // 입력칸 영역만 스크롤 — 제목과 저장/취소 버튼은 고정
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: 700;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+
+  &__placeholder {
+    color: $color-text-muted;
+  }
+
+  &__label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  // 출발지 → 경유지 → 도착지를 세로 타임라인으로 표시
+  &__route {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__route-stop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: 4px 0;
+
+    // 마커 사이를 잇는 세로 점선
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      height: 100%;
+      border-left: 2px dotted #d1d5db;
+    }
+
+    .transaction-modal__input {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  &__route-marker {
+    position: relative; // 점선 위에 그려지도록
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: $color-surface;
+    border: 2px solid $color-text-muted;
+
+    &--start {
+      border-color: $color-primary;
+    }
+
+    &--end {
+      background-color: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+
+  &__route-actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  &__route-add {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-primary;
+    padding: 4px 8px;
+  }
+
+  // 왕복 토글 칩
+  &__route-toggle {
+    padding: 4px 12px;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text-muted;
+    border: 1px solid $color-border;
+    border-radius: 999px;
+
+    &--on {
+      color: #ffffff;
+      background-color: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+
+  &__route-hint {
+    margin-top: 2px;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__route-remove {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    font-size: $font-size-sm;
+    line-height: 1;
+    color: $color-text-muted;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+    border-radius: 50%;
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__input {
+    height: 50px; // 입력칸·피커 버튼 모두 동일한 높이
+    padding: 0 $spacing-md;
+    font-size: $font-size-md;
+    font-family: inherit;
+    line-height: 1.35;
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+
+    &:focus {
+      border-color: $color-text-muted;
+    }
+
+    // 피커를 여는 버튼도 입력칸과 같은 모양, 값은 왼쪽 정렬
+    &--picker {
+      display: flex;
+      align-items: center;
+      text-align: left;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+    margin-top: auto; // 버튼을 시트 맨 아래에 고정
+  }
+
+  &__cancel,
+  &__save {
+    flex: 1;
+    padding: 16px 0;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    border-radius: $radius-md;
+  }
+
+  &__cancel {
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+  }
+
+  &__save {
+    color: #ffffff;
+    background-color: $color-primary;
+  }
+}

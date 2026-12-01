@@ -1,0 +1,42 @@
+@use '../../styles/variables' as *;
+
+.search-bar {
+  position: relative;
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  &__input {
+    width: 100%;
+    padding: 14px $spacing-md;
+    padding-right: 52px;
+    font: inherit;
+    font-size: $font-size-md;
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+
+    &:focus {
+      border-color: $color-text-muted;
+    }
+
+    // 브라우저 기본 ✕ 버튼 숨김 (자체 버튼 사용)
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  &__clear {
+    position: absolute;
+    top: 50%;
+    right: calc($spacing-md + 8px);
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    font-size: $font-size-md;
+    line-height: 1;
+    color: $color-text-muted;
+    border-radius: 50%;
+  }
+}

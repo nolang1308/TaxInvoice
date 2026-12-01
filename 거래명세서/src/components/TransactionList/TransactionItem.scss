@@ -1,0 +1,98 @@
+@use '../../styles/variables' as *;
+
+.transaction-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-md;
+
+  // 스와이프로 노출되는 영역(88px) 전체가 버튼 — 밀자마자 탭해도 바로 닿음
+  &__delete {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 88px;
+    font-size: $font-size-lg;
+    line-height: 1;
+    color: #ffffff;
+    background-color: #ef4444;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: $spacing-sm $spacing-md;
+    background-color: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    // 가로 스와이프를 받는 동안에도 세로 스크롤은 유지
+    touch-action: pan-y;
+  }
+
+  &__row {
+    display: flex;
+    align-items: baseline;
+    gap: $spacing-sm;
+  }
+
+  &__company {
+    font-size: $font-size-md;
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__badges {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  &__route {
+    font-size: $font-size-sm;
+    color: $color-text;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // 편도(회색)·왕복(파랑)·경유(주황) 칩
+  &__badge {
+    padding: 1px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: $color-text-muted;
+    background-color: rgba(107, 114, 128, 0.12);
+    border-radius: 999px;
+
+    &--round {
+      color: $color-primary;
+      background-color: rgba(37, 99, 235, 0.1);
+    }
+
+    &--via {
+      color: #d97706;
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+  }
+
+  &__date {
+    flex-shrink: 0;
+    margin-left: auto; // 경로가 없어도 항상 오른쪽 정렬
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__amount {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: $font-size-md;
+    font-weight: 700;
+    color: $color-primary;
+  }
+}

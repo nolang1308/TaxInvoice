@@ -1,0 +1,59 @@
+@use '../../styles/variables' as *;
+
+.date-filter {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  &__modes {
+    display: flex;
+    gap: $spacing-xs;
+    padding: 3px;
+    background-color: $color-background;
+    border-radius: $radius-sm;
+  }
+
+  &__mode {
+    flex: 1;
+    height: 40px;
+    font-size: $font-size-md;
+    font-weight: 500;
+    color: $color-text-muted;
+    border-radius: $radius-sm;
+    transition: background-color 0.15s, color 0.15s;
+
+    &--active {
+      background-color: $color-surface;
+      color: $color-primary;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &__inputs {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  // 검색창 입력칸과 같은 두께
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: 50px;
+    padding: 0 $spacing-sm;
+    font: inherit;
+    font-size: $font-size-md;
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+  }
+
+  &__tilde {
+    color: $color-text-muted;
+  }
+}

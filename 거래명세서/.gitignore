@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+# Capacitor
+android
+ios
+
+# 로그
+*.log
+
+# 에디터
+.idea
+.vscode
+.DS_Store

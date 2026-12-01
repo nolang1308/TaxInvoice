@@ -1,0 +1,131 @@
+@use '../../styles/variables' as *;
+
+// TSX의 ITEM_HEIGHT와 동일해야 함
+$item-height: 44px;
+$wheel-height: $item-height * 5;
+
+.time-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background-color: rgba(0, 0, 0, 0.4);
+
+  &__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    width: 100%;
+    padding: $spacing-md;
+    padding-bottom: calc($spacing-md + env(safe-area-inset-bottom));
+    background-color: $color-surface;
+    border-radius: $radius-md $radius-md 0 0;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 700;
+  }
+
+  &__now {
+    padding: 6px 14px;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-primary;
+    background-color: $color-background;
+    border-radius: $radius-sm;
+  }
+
+  &__wheels {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: $spacing-sm;
+    height: $wheel-height;
+  }
+
+  // 가운데 선택 영역 표시 띠
+  &__indicator {
+    position: absolute;
+    top: 50%;
+    left: 15%;
+    right: 15%;
+    height: $item-height;
+    transform: translateY(-50%);
+    background-color: rgba(37, 99, 235, 0.07);
+    border-radius: $radius-sm;
+    pointer-events: none;
+  }
+
+  &__wheel {
+    width: 84px;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__spacer {
+    height: calc(($wheel-height - $item-height) / 2);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: $item-height;
+    scroll-snap-align: center;
+    font-size: $font-size-lg;
+    font-variant-numeric: tabular-nums;
+    color: $color-text-muted;
+
+    &--selected {
+      font-size: $font-size-xl;
+      font-weight: 700;
+      color: $color-text;
+    }
+  }
+
+  &__colon {
+    align-self: center;
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $color-text-muted;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+  }
+
+  &__cancel,
+  &__confirm {
+    flex: 1;
+    padding: 16px 0;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    border-radius: $radius-md;
+  }
+
+  &__cancel {
+    color: $color-text;
+    background-color: $color-background;
+    border: 1px solid $color-border;
+  }
+
+  &__confirm {
+    color: #ffffff;
+    background-color: $color-primary;
+  }
+}

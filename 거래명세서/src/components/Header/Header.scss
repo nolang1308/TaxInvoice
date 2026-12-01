@@ -1,0 +1,27 @@
+@use '../../styles/variables' as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  padding: 0 $spacing-md;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  &__invoice-button {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    color: #c2570c;
+    background-color: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: $radius-sm;
+  }
+}

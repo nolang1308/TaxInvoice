@@ -1,0 +1,105 @@
+@use '../../styles/variables' as *;
+
+.date-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background-color: rgba(0, 0, 0, 0.4);
+
+  &__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    width: 100%;
+    padding: $spacing-md;
+    padding-bottom: calc($spacing-md + env(safe-area-inset-bottom));
+    background-color: $color-surface;
+    border-radius: $radius-md $radius-md 0 0;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 700;
+  }
+
+  &__today {
+    padding: 6px 14px;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-primary;
+    background-color: $color-background;
+    border-radius: $radius-sm;
+  }
+
+  &__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__nav-button {
+    width: 44px;
+    height: 44px;
+    font-size: $font-size-xl;
+    line-height: 1;
+    color: $color-text;
+    border-radius: 50%;
+  }
+
+  &__month {
+    font-size: $font-size-md;
+    font-weight: 700;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 2px;
+  }
+
+  &__weekday {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    font-size: $font-size-md;
+    color: $color-text;
+    border-radius: 50%;
+
+    &--sun {
+      color: #ef4444;
+    }
+
+    &--sat {
+      color: #3b82f6;
+    }
+
+    &--today {
+      font-weight: 700;
+      color: $color-primary;
+    }
+
+    &--selected {
+      font-weight: 700;
+      color: #ffffff;
+      background-color: $color-primary;
+    }
+  }
+}

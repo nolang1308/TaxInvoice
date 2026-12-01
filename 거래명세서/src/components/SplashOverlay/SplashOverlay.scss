@@ -1,0 +1,22 @@
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+
+  &--hiding {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__logo {
+    width: 72%;
+    max-width: 420px;
+    margin-bottom: 12vh; // 한가운데보다 조금 위
+  }
+}
